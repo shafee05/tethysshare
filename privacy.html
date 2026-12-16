@@ -6,6 +6,23 @@
 <meta name="color-scheme" content="dark" />
 <meta name="description" content="TethysShare privacy — analytics only if you accept cookies. Your file never sits on a server." />
 <meta name="theme-color" content="#020d14" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://tethysshare.vercel.app/privacy.html" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+<link rel="icon" href="favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="TethysShare" />
+<meta property="og:locale" content="en_IN" />
+<meta property="og:title" content="Privacy — TethysShare" />
+<meta property="og:description" content="TethysShare privacy — analytics only if you accept cookies. Your file never sits on a server." />
+<meta property="og:url" content="https://tethysshare.vercel.app/privacy.html" />
+<meta property="og:image" content="https://tethysshare.vercel.app/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Privacy — TethysShare" />
+<meta name="twitter:description" content="TethysShare privacy — analytics only if you accept cookies. Your file never sits on a server." />
+<meta name="twitter:image" content="https://tethysshare.vercel.app/og-image.png" />
 <title>Privacy — TethysShare</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,6 +43,14 @@ backdrop-filter:blur(12px) saturate(170%);-webkit-backdrop-filter:blur(12px) sat
 footer{position:fixed;left:0;right:0;bottom:0;padding:14px;text-align:center;font-size:.9rem;color:var(--soft);background:rgba(2,13,20,.55);backdrop-filter:blur(10px)}
 footer button{background:none;border:0;font:inherit;color:var(--soft);font-weight:600;cursor:pointer;padding:8px 7px}
 footer button:hover,footer a:hover{color:var(--aqua)}
+footer a{color:var(--soft);text-decoration:none;padding:8px 7px}
+footer{line-height:1.9}
+.skip-link{position:fixed;left:16px;top:-80px;z-index:200;background:var(--aqua);color:var(--primary-ink);font-weight:700;padding:12px 18px;border-radius:999px;text-decoration:none;transition:top .18s ease}
+.skip-link:focus{top:14px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--aqua);outline-offset:2px;border-radius:6px}
+main:focus{outline:none}
+.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:46px;height:46px;border-radius:12px;display:block}
 .cookie-card{position:fixed;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:80;max-width:560px;margin:0 auto;padding:20px 22px;border-radius:24px;
 background:linear-gradient(160deg,rgba(190,248,255,.14),rgba(6,34,52,.55) 62%,rgba(3,18,30,.62));
 border:1px solid var(--line2);box-shadow:0 24px 60px rgba(0,0,0,.45);backdrop-filter:blur(14px) saturate(170%);-webkit-backdrop-filter:blur(14px) saturate(170%)}
@@ -39,8 +64,9 @@ border:1px solid var(--line2);box-shadow:0 24px 60px rgba(0,0,0,.45);backdrop-fi
 </style>
 </head>
 <body>
-<main>
-<a class="wordmark" href="index.html">TETHYSSHARE</a>
+<a class="skip-link" href="#main">Skip to main content</a>
+<main id="main" tabindex="-1">
+<a class="brand" href="index.html" aria-label="TethysShare home"><img src="icon-192.png" alt="" width="46" height="46" /><span class="wordmark">TETHYSSHARE</span></a>
 <h1>Privacy</h1>
 <div class="card">
 <p>We use analytics (Google Analytics) only if you accept cookies, to understand visits and improve the site. Essential local storage remembers your cookie choice and site settings such as device name on TethysShare. You can change your cookie choice anytime from the footer.</p>
@@ -48,7 +74,7 @@ border:1px solid var(--line2);box-shadow:0 24px 60px rgba(0,0,0,.45);backdrop-fi
 <p><a href="index.html">Back to TethysShare</a></p>
 </div>
 </main>
-<footer><button id="cookieChoicesBtn" type="button">Cookie choices</button> · <a href="privacy.html">Privacy</a></footer>
+<footer aria-label="Site"><a href="about.html">About</a>·<a href="terms.html">Terms</a>·<a href="privacy.html">Privacy</a>·<a href="about.html#contact">Contact</a>·<button id="cookieChoicesBtn" type="button">Cookie choices</button>·<span>© 2026 TethysShare</span></footer>
 <div class="cookie-card hidden" id="cookieCard" role="dialog" aria-label="Cookie choice">
 <h2>Cookies, your choice</h2>
 <p>We use analytics cookies to understand visits and improve this site. They load only if you accept. Essential storage keeps your choice and site settings. <a href="privacy.html">Privacy</a></p>

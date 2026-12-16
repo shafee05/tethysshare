@@ -1,0 +1,25 @@
+{
+  "name": "TethysShare \u2014 Send a file to anyone",
+  "short_name": "TethysShare",
+  "description": "Send a file straight to another person's browser. No account. No cloud.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#020d14",
+  "theme_color": "#020d14",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
