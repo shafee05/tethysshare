@@ -473,10 +473,94 @@ border:1px solid var(--line2);box-shadow:var(--shadow);backdrop-filter:blur(14px
 .foot-cookie{background:none;border:0;font:inherit;cursor:pointer}
 @media(max-width:600px){.cookie-card{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));padding:18px}}
 
+
+/* Animation polish (local staging, 17 Dec 2026): press .97, popover
+   .95 from its origin, dropdown 200ms, stagger 30ms capped, exits
+   shorter than entries, transform/opacity only (empty-state collapse
+   also animates its own box so nothing jumps), reduced-motion off. */
+.btn:active:not([disabled]),.cookie-btn:active,.name-option:active,
+.remove-btn:active,.direct-toggle:active,.hero-name-btn:active,
+.device-name-btn:active,.donate-close:active,.foot-link:active{transform:scale(.97)}
+.btn,.cookie-btn,.remove-btn,.direct-toggle,.hero-name-btn,
+.device-name-btn,.donate-close,.foot-link{transition:transform .12s ease-out,background-color .18s,border-color .18s,color .18s}
+.btn[disabled]:active{transform:none}
+.nav-pill{transition:color .18s,transform .12s ease-out}
+.nav-pill:active{transform:scale(.97)}
+.name-sheet{transform-origin:50% 100%;animation:nameSheetIn .22s cubic-bezier(.22,.8,.3,1) both}
+@keyframes nameSheetIn{from{opacity:0;transform:translateY(10px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+.donate-card:not(.hidden){transform-origin:100% 100%;animation:popIn .2s cubic-bezier(.22,.8,.3,1) both}
+.cookie-card{transform-origin:50% 100%;animation:popIn .2s cubic-bezier(.22,.8,.3,1) both}
+@keyframes popIn{from{opacity:0;transform:translateY(8px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+#directBody:not(.hidden){transform-origin:50% 0;animation:dropIn .2s cubic-bezier(.22,.8,.3,1) both}
+@keyframes dropIn{from{opacity:0;transform:translateY(-6px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+.result.show{animation:surface .22s cubic-bezier(.22,.8,.3,1) both}
+@keyframes surface{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+/* Connected progress: one bar, step ticks over it, fill moves by
+   transform (scaleX) so updates never trigger layout. */
+.meter{overflow:hidden}
+.meter::after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),rgba(2,14,24,.55) calc(10% - 2px) 10%)}
+.meter>div{position:relative;width:100%;transform:scaleX(0);transform-origin:0 50%;
+ transition:transform .18s ease-out;overflow:hidden}
+.meter>div.is-active::after{content:"";position:absolute;inset:0;
+ background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);
+ animation:meterSheen 1.1s ease-in-out infinite}
+@keyframes meterSheen{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+/* File rows rise in, 30ms apart, capped; hash line is a same-bounds
+   skeleton until the fingerprint lands, then fades to text. */
+.file-list li{animation:rowIn .22s cubic-bezier(.22,.8,.3,1) both;animation-delay:calc(min(var(--i,0),6)*30ms)}
+@keyframes rowIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.fhash{transition:opacity .22s ease}
+.fhash.is-pending{color:transparent;border-radius:6px;min-width:150px;
+ background:linear-gradient(100deg,rgba(127,231,215,.10) 40%,rgba(127,231,215,.28) 50%,rgba(127,231,215,.10) 60%);
+ background-size:220% 100%;animation:skShimmer 1.25s ease-in-out infinite}
+@keyframes skShimmer{from{background-position:110% 0}to{background-position:-110% 0}}
+/* Empty state: collapse 200ms out, rise 220ms back. */
+.empty-state{max-height:120px;overflow:hidden;opacity:1;transform:translateY(0);
+ transition:max-height .2s ease,opacity .2s ease,transform .2s ease,margin .2s ease,padding .2s ease}
+.empty-state.is-collapsed{max-height:0;opacity:0;transform:translateY(-4px);margin-top:0;padding-top:0;padding-bottom:0;pointer-events:none}
+.empty-state:not(.is-collapsed){transition-duration:.22s}
+/* Live input feedback: border/glow only, no layout shift. */
+.field input,.field textarea,.codebox{transition:border-color .18s ease,box-shadow .18s ease}
+.field input.is-valid,.codebox.is-valid{border-color:var(--ok);box-shadow:0 0 0 3px rgba(111,227,165,.18)}
+.field input.is-typing,.codebox.is-typing{border-color:var(--aqua);box-shadow:0 0 0 3px rgba(94,234,212,.16)}
+.field input:focus-visible,.field textarea:focus-visible,.codebox:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.feedback{transition:opacity .18s ease}
+@media(prefers-reduced-motion:reduce){
+ .btn,.cookie-btn,.remove-btn,.direct-toggle,.hero-name-btn,.device-name-btn,
+ .donate-close,.foot-link,.nav-pill,.meter>div,.empty-state,.fhash,
+ .field input,.field textarea,.codebox,.feedback{transition:none!important}
+ .name-sheet,.donate-card:not(.hidden),.cookie-card,#directBody:not(.hidden),
+ .result.show,.file-list li,.meter>div.is-active::after,.fhash.is-pending{animation:none!important}
+ .btn:active,.cookie-btn:active,.name-option:active,.remove-btn:active,
+ .direct-toggle:active,.hero-name-btn:active,.device-name-btn:active,
+ .donate-close:active,.foot-link:active,.nav-pill:active{transform:none}
+}
+
 .skip-link{position:fixed;left:16px;top:-80px;z-index:200;background:#5eead4;color:#03222b;font-weight:700;padding:12px 18px;border-radius:999px;text-decoration:none;transition:top .18s ease}
 .skip-link:focus{top:14px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 main:focus{outline:none}
+
+/* Visual UX 18 audit (17 Dec 2026, local staging): balanced headings,
+   optical kerning, hanging punctuation, tabular figures, shared
+   baselines, optical centering/overshoot, photo-bg scrim, tinted
+   neutrals. Identity, Wave T, function and layout unchanged. */
+body{font-kerning:normal}
+.brand,.pane h3,.reading h3,.support-pane h3,.cookie-card h2,.name-sheet h3,.donate-head strong{text-wrap:balance;font-kerning:normal}
+.headline,.pane-intro,.reading p,.support-favour,.cookie-card p,.name-sub{text-wrap:pretty;hanging-punctuation:first last}
+.big-code,.feedback,.small-line,.hero-device,.steps,.share-link,.meter-note{font-variant-numeric:tabular-nums}
+.file-list li{align-items:baseline}
+.hero-device{align-items:baseline}.hero-device .dot{align-self:center}
+.foot-row{align-items:baseline}.foot-s{align-self:center}
+.chip{padding-top:4px;padding-bottom:2px}
+.btn,.cookie-btn{line-height:1.1}
+.dot{width:13px;height:13px}.name-option .dot{width:12px;height:12px}
+.headline,.hero-device{text-shadow:0 1px 12px rgba(1,10,16,.9),0 0 24px rgba(1,10,16,.65)}
+:root{--shadow:0 30px 70px -30px rgba(0,12,18,.85),0 4px 18px rgba(0,12,18,.35)}
+.foot-row{text-shadow:0 1px 10px rgba(0,12,18,.9),0 0 22px rgba(0,12,18,.7)}
+.btn-donate{color:#eafff3}
+.brand-mark{object-fit:contain}
 </style>
 </head>
 <body>
@@ -667,7 +751,8 @@ function speedText(){var mb=speed/(1024*1024);return (mb>=10?mb.toFixed(1):mb.to
 function etaText(eta){if(eta<60)return Math.max(1,Math.round(eta))+"s";
 if(eta<3600)return Math.floor(eta/60)+"m "+Math.round(eta%60)+"s";
 return Math.floor(eta/3600)+"h "+Math.round((eta%3600)/60)+"m";}
-return{reset:function(){lastDom=0;lastDomT=0;lastDomBytes=0;speed=0;},
+if(fill&&fill.parentNode){fill.parentNode.setAttribute("role","progressbar");fill.parentNode.setAttribute("aria-valuemin","0");fill.parentNode.setAttribute("aria-valuemax","100");fill.parentNode.setAttribute("aria-valuenow","0");}
+return{reset:function(){lastDom=0;lastDomT=0;lastDomBytes=0;speed=0;if(fill){fill.style.transform="scaleX(0)";fill.classList.remove("is-active");if(fill.parentNode)fill.parentNode.setAttribute("aria-valuenow","0");}},
 update:function(done,total,label,force){
 var now=(window.performance&&performance.now)?performance.now():Date.now();
 if(!force&&done<total&&now-lastDom<120)return;
@@ -678,7 +763,7 @@ if(lastDomT&&now-lastDomT>=120){var inst=(done-lastDomBytes)/((now-lastDomT)/100
 if(inst>=0)speed=speed?speed*0.6+inst*0.4:inst;}
 if(!lastDomT||now-lastDomT>=120){lastDomT=now;lastDomBytes=done;}
 var pct=total?Math.min(100,(done/total)*100):100;
-if(fill)fill.style.width=pct.toFixed(1)+"%";
+if(fill){fill.style.transform="scaleX("+(pct/100).toFixed(4)+")";fill.classList.toggle("is-active",pct>0&&pct<100);if(fill.parentNode)fill.parentNode.setAttribute("aria-valuenow",String(Math.round(pct)));}
 var extra="";
 if(speed>1024){extra=" · "+speedText();
 if(done<total)extra+=" · about "+etaText((total-done)/speed)+" left";}
@@ -761,6 +846,34 @@ var donateBtn=$("donateBtn"),donateCard=$("donateCard");
 if(donateBtn&&donateCard){donateBtn.addEventListener("click",function(e){e.preventDefault();var open=donateCard.classList.toggle("hidden")===false;donateBtn.setAttribute("aria-expanded",open?"true":"false");});}
 var donateClose=$("donateCloseBtn");
 if(donateClose&&donateCard){donateClose.addEventListener("click",function(){donateCard.classList.add("hidden");if(donateBtn)donateBtn.setAttribute("aria-expanded","false");});}
+
+/* Live code-input feedback: as-you-type state, existing feedback lines
+   only, no new layout. Never blocks the real connect handlers. */
+(function(){
+function mark(el,state){el.classList.toggle("is-valid",state==="valid");el.classList.toggle("is-typing",state==="typing");
+ if(state==="valid")el.setAttribute("aria-invalid","false");else el.removeAttribute("aria-invalid");}
+function watch(id,fbId,test){
+ var el=$(id);if(!el)return;
+ el.addEventListener("input",function(){
+  var v=el.value.trim();var fb=fbId?$(fbId):null;
+  if(!v){mark(el,"");if(fb&&fb.dataset.live==="1"){fb.textContent="";fb.className="feedback";delete fb.dataset.live;}return;}
+  var r=test(v);mark(el,r.ok?"valid":"typing");
+  if(fb&&r.msg){fb.textContent=r.msg;fb.className="feedback"+(r.ok?" ok":"");fb.dataset.live="1";}
+ });}
+watch("receiveInput","receiveFeedback",function(v){
+ if(/^[A-Za-z]+-\d{4}$/.test(v))return{ok:true,msg:"That looks like a Nearby room code — Connect will take you to Nearby."};
+ if(/peer=tethys-[A-Za-z0-9]+/.test(v)||/^tethys-[A-Za-z0-9]+$/.test(v)||/^[a-z0-9]{6}$/i.test(v))return{ok:true,msg:"Code looks complete — tap Connect & receive."};
+ return{ok:false,msg:"Keep typing or paste the whole link/code — nothing is sent yet."};});
+watch("joinInput","joinFeedback",function(v){
+ if(/^[A-Za-z]+-\d{4}$/.test(v))return{ok:true,msg:"Room code looks complete — tap Join room."};
+ return{ok:false,msg:"Room codes look like NAUTILUS-4821 — name, dash, four numbers."};});
+watch("rtcAnswerIn","rtcSendFeedback",function(v){
+ return v.length>=40?{ok:true,msg:"Reply code pasted — tap Connect & send."}:{ok:false,msg:"That reply code looks short — paste Code 2 whole."};});
+watch("rtcOfferIn","rtcRecvFeedback",function(v){
+ return v.length>=40?{ok:true,msg:"Code 1 pasted — tap Create reply code."}:{ok:false,msg:"That code looks short — paste Code 1 whole."};});
+watch("passwordInput",null,function(v){
+ return v.length>=8?{ok:true}:{ok:false};});
+})();
 document.querySelectorAll("a[href*='#support-us']").forEach(function(a){a.addEventListener("click",function(){track("donate_click");});});
 document.querySelectorAll("a[href='https://github.com/shafee05/tethysshare']").forEach(function(a){a.addEventListener("click",function(){track("github_click");});});
 var tabIds=["send","receive","nearby"];
@@ -779,18 +892,18 @@ function formatBytes(n){if(n===0)return"0 B";var u=["B","KB","MB","GB","TB"];var
 function totalSize(){return files.reduce(function(s,f){return s+f.size;},0);}
 function sha256Hex(buf){return crypto.subtle.digest("SHA-256",buf).then(function(h){var b=new Uint8Array(h),x="";for(var i=0;i<b.length;i++)x+=("0"+b[i].toString(16)).slice(-2);return x;});}
 function renderFiles(){var list=$("fileList");list.innerHTML="";
-files.forEach(function(f,idx){var li=document.createElement("li");
+files.forEach(function(f,idx){var li=document.createElement("li");li.style.setProperty("--i",String(idx));
 var name=document.createElement("span");name.className="fname";name.textContent=f.name;
 var size=document.createElement("span");size.className="fsize";size.textContent=formatBytes(f.size);
-var hash=document.createElement("span");hash.className="fhash";hash.textContent="SHA-256: …";
+var hash=document.createElement("span");hash.className="fhash is-pending";hash.textContent="SHA-256: …";
 var rm=document.createElement("button");rm.className="remove-btn";rm.type="button";rm.textContent="Remove";rm.setAttribute("aria-label","Remove "+f.name);
 rm.addEventListener("click",function(){files.splice(idx,1);renderFiles();});
 li.appendChild(name);li.appendChild(size);li.appendChild(hash);li.appendChild(rm);list.appendChild(li);
-if(window.crypto&&crypto.subtle&&f.size<=50*1024*1024){f.arrayBuffer().then(sha256Hex).then(function(hex){hash.textContent="SHA-256: "+hex.slice(0,20)+"…";}).catch(function(){hash.textContent="SHA-256: not available in this browser";});}
-else{hash.textContent="SHA-256: worked out in pieces during transfer (large file)";}});
+if(window.crypto&&crypto.subtle&&f.size<=50*1024*1024){f.arrayBuffer().then(sha256Hex).then(function(hex){hash.textContent="SHA-256: "+hex.slice(0,20)+"…";hash.classList.remove("is-pending");}).catch(function(){hash.textContent="SHA-256: not available in this browser";hash.classList.remove("is-pending");});}
+else{hash.textContent="SHA-256: worked out in pieces during transfer (large file)";hash.classList.remove("is-pending");}});
 var has=files.length>0;var t=totalSize();var over=t>FREE_LIMIT;
-$("createLinkBtn").disabled=!has||over;$("fileEmpty").classList.toggle("hidden",has);
-var pct=Math.min(100,(t/FREE_LIMIT)*100);var fill=$("meterFill");fill.style.width=pct.toFixed(2)+"%";fill.classList.toggle("over",over);
+$("createLinkBtn").disabled=!has||over;var fe=$("fileEmpty");fe.classList.toggle("is-collapsed",has);fe.setAttribute("aria-hidden",has?"true":"false");
+var pct=Math.min(100,(t/FREE_LIMIT)*100);var fill=$("meterFill");fill.style.transform="scaleX("+(pct/100).toFixed(4)+")";fill.classList.toggle("over",over);
 var mNote=$("meterNote");mNote.textContent=formatBytes(t)+" of 3 GB in this share";mNote.classList.toggle("over-limit",over);
 var lFb=$("limitFeedback");if(lFb){lFb.textContent=over?"This share is over 3 GB. Remove a file, or send some of these files as a second share instead.":"";lFb.className=over?"feedback":"feedback";lFb.style.color=over?"var(--danger)":"";lFb.style.fontWeight=over?"700":"";}
 var hint=$("createHint");if(hint)hint.textContent=over?"This share is over the 3 GB limit for one share — remove a file to continue.":(has?"":"Pick a file or a folder first — this button lights up as soon as something is ready to send.");
